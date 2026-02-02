@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>Game Kado 1 - Azkia Amanda 💝</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body{
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at 10% 15%, rgba(255, 105, 180, .25), transparent 35%),
+                  radial-gradient(circle at 90% 20%, rgba(123, 97, 255, .20), transparent 40%),
+                  linear-gradient(135deg, #ffe0f0 0%, #ffd6f1 40%, #e6f2ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .hero {
+      text-align: center;
+      background: rgba(255, 255, 255, .65);
+      border: 1px solid rgba(255, 255, 255, .45);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 20px 16px;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, .12);
+      margin-top: 10px;
+    }
+
+    .hero h1 {
+      font-family: "Pacifico", cursive;
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      color: var(--pink);
+      margin: 0 0 8px;
+      text-shadow: 2px 2px 0 rgba(255, 165, 213, .45);
+    }
+
+    .hero p {
+      margin: 0;
+      color: #6b3f74;
+      line-height: 1.6;
+      font-size: clamp(0.95rem, 3vw, 1.05rem);
+    }
+
+    .hint {
+      margin-top: 12px;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .7);
+      border: 1px solid rgba(255, 255, 255, .45);
+      color: #6b3f74;
+      font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .games-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .game-card {
+      background: rgba(255, 255, 255, .75);
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .1);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 78, 145, .1), transparent 45%),
+                  radial-gradient(circle at 70% 60%, rgba(123, 97, 255, .08), transparent 50%);
+      transform: rotate(12deg);
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, .14);
+    }
+
+    .game-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .game-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .game-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(45deg, rgba(255, 78, 145, .85), rgba(123, 97, 255, .85));
+      color: white;
+      font-size: 24px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
+      flex-shrink: 0;
+    }
+
+    .game-title {
+      font-weight: 700;
+      color: #3b2340;
+      font-size: clamp(1rem, 3vw, 1.15rem);
+    }
+
+    .game-question {
+      color: #4a2d52;
+      line-height: 1.6;
+      font-size: clamp(0.95rem, 2.5vw, 1.02rem);
+      margin: 10px 0;
+    }
+
+    .game-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .game-input {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(123, 97, 255, .35);
+      outline: none;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      background: rgba(255, 255, 255, .9);
+      color: #3b2340;
+      transition: .2s ease;
+      width: 100%;
+    }
+
+    .game-input:focus {
+      box-shadow: 0 0 0 3px rgba(123, 97, 255, .2);
+      border-color: rgba(123, 97, 255, .6);
+    }
+
+    .game-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff4e91, #7b61ff);
+      color: white;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .12);
+      transition: .2s ease;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .game-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .15);
+    }
+
+    .game-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .game-feedback {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #6b3f74;
+      font-size: clamp(0.9rem, 2.5vw, 0.95rem);
+      min-height: 24px;
+    }
+
+    .game-feedback.success {
+      color: #1b7f5a;
+    }
+
+    .game-feedback.error {
+      color: #c44569;
+    }
+
+    .game-hint {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .7);
+      border: 1px solid rgba(255, 255, 255, .5);
+      font-size: clamp(0.85rem, 2.5vw, 0.9rem);
+      color: #6b3f74;
+    }
+
+    .word-builder {
+      margin: 16px 0;
+    }
+
+    .answer-slots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .letter-slot {
+      width: 45px;
+      height: 50px;
+      border: 2px solid rgba(255, 78, 145, .4);
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ff4e91;
+      background: rgba(255, 255, 255, .9);
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+
+    .letter-slot:focus {
+      outline: none;
+      border-color: #ff4e91;
+      box-shadow: 0 0 0 3px rgba(255, 78, 145, .2);
+      transform: scale(1.05);
+    }
+
+    .letter-slot:disabled {
+      background: rgba(27, 127, 90, .2);
+      border-color: rgba(27, 127, 90, .4);
+    }
+
+    .letter-pool {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .letter-btn {
+      width: 40px;
+      height: 40px;
+      border: 2px solid rgba(123, 97, 255, .4);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .9), rgba(255, 240, 250, .9));
+      color: #7b61ff;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .letter-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(123, 97, 255, .3);
+      border-color: #7b61ff;
+    }
+
+    .letter-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .progress-container {
+      background: rgba(255, 255, 255, .7);
+      border: 1px solid rgba(255, 255, 255, .5);
+      padding: 12px 16px;
+      border-radius: 14px;
+      text-align: center;
+      color: #6b3f74;
+      font-weight: 600;
+      margin-top: 20px;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, .9);
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff4e91, #7b61ff);
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .reward {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 240, 250, .95));
+      border: 2px dashed rgba(255, 78, 145, .4);
+      color: #4a2d52;
+      display: none;
+      text-align: center;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, .1);
+    }
+
+    .reward h2 {
+      font-family: "Pacifico", cursive;
+      color: #ff4e91;
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 5vw, 1.8rem);
+    }
+
+    .reward p {
+      margin: 0 0 8px;
+      line-height: 1.6;
+      font-size: clamp(0.95rem, 2.5vw, 1rem);
+    }
+
+    .reward .final-msg {
+      font-weight: 600;
+      color: #6b3f74;
+      margin-top: 8px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .70);
+      border: 1px solid rgba(255, 255, 255, .45);
+      color: #4a2d52;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .1);
+      transition: .25s ease;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      text-align: center;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .nav a.primary {
+      background: linear-gradient(45deg, #ff4e91, #7b61ff);
+      color: white;
+      border: none;
+    }
+
+    .nav a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, .14);
+    }
+
+    @media (max-width: 768px) {
+      .games-container {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+      }
+
+      .nav a {
+        flex: 1 1 100%;
+      }
+
+      .game-card {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      .game-card h3 {
+        font-size: 1.1rem;
+      }
+
+      input[type="text"] {
+        font-size: 0.9rem;
+      }
+
+      button {
+        font-size: 0.9rem;
+        padding: 10px 18px;
+      }
+    }
+  </style>
+</head>
+<body class="page-fade">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Game Kado #1 💝</h1>
+      <p>
+        Hai Ayangkuuuuu! Susun kata-kata romantis dari huruf yang tersedia.
+        Setiap kata yang benar akan membuka bagian dari hadiah pertamamu!
+      </p>
+      <div class="hint">✨ Drag huruf ke kotak atau ketik langsung untuk menyusun kata! 💖</div>
+      <div class="progress-container">
+        <div>Terselesaikan: <span id="completed">0</span>/<span id="total">6</span></div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="games-container" id="gamesContainer"></div>
+
+    <div class="reward" id="reward"></div>
+
+    <div class="nav">
+      <a href="letter.html">← Kembali ke Surat</a>
+      <a class="primary" href="timeline.html">Lanjut ke Kado #2 🎁 →</a>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    // ✨ KADO 1 - WORD BUILDING GAME (SUSUN KATA ROMANTIS)
+    const wordPuzzles = [
+      {
+        icon: "💖",
+        title: "Kata Pertama",
+        clue: "Perasaan terdalam yang kumiliki untukmu (5 huruf)",
+        word: "CINTA",
+        scrambled: ["T", "I", "N", "C", "A"],
+        reveal: "💕 Cinta adalah fondasi kita"
+      },
+      {
+        icon: "🌹",
+        title: "Kata Kedua", 
+        clue: "Yang kamu buat di hatiku setiap hari (6 huruf)",
+        word: "BAHAGIA",
+        scrambled: ["G", "A", "I", "H", "A", "B", "A"],
+        reveal: "✨ Kamu adalah sumber kebahagiaanku"
+      },
+      {
+        icon: "💝",
+        title: "Kata Ketiga",
+        clue: "Apa yang kuinginkan dari dirimu (8 huruf)",
+        word: "SELAMANYA",
+        scrambled: ["Y", "L", "A", "M", "A", "E", "S", "A", "N"],
+        reveal: "💞 Bersamamu selamanya adalah impianku"
+      },
+      {
+        icon: "💌",
+        title: "Kata Keempat",
+        clue: "Yang paling berharga dalam hidupku (4 huruf)",
+        word: "KAMU",
+        scrambled: ["U", "K", "M", "A"],
+        reveal: "🌟 Kamu adalah segalanya bagiku"
+      },
+      {
+        icon: "💕",
+        title: "Kata Kelima",
+        clue: "Panggilan cintaku yang manis untukmu (6 huruf)",
+        word: "SAYANG",
+        scrambled: ["Y", "A", "S", "G", "N", "A"],
+        reveal: "💕 Kamu adalah sayangku yang termanis!"
+      },
+      {
+        icon: "💍",
+        title: "Kata Terakhir",
+        clue: "Janjiku yang tulus untukmu (5 huruf)",
+        word: "SETIA",
+        scrambled: ["I", "S", "A", "T", "E"],
+        reveal: "💖 Aku akan selalu setia padamu"
+      }
+    ];
+
+    const container = document.getElementById("gamesContainer");
+    const rewardDiv = document.getElementById("reward");
+    const progressFill = document.getElementById("progressFill");
+    const completedSpan = document.getElementById("completed");
+    const totalSpan = document.getElementById("total");
+    let solvedCount = 0;
+
+    totalSpan.textContent = wordPuzzles.length;
+
+    function shuffle(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    function normalize(str) {
+      return str.toUpperCase().replace(/\s+/g, "");
+    }
+
+    function updateProgress() {
+      const percentage = (solvedCount / wordPuzzles.length) * 100;
+      progressFill.style.width = percentage + "%";
+      completedSpan.textContent = solvedCount;
+
+      if (solvedCount === wordPuzzles.length) {
+        rewardDiv.style.display = "block";
+        rewardDiv.innerHTML = `
+          <h2>Kado 1 Terbuka! 🎉</h2>
+          <p>Ayangkuuuuu, kamu berhasil menyusun semua kata cinta!</p>
+          <p style="font-size: clamp(1rem, 2.5vw, 1.2rem); line-height: 1.8;">
+            Setiap kata yang kamu susun adalah cerminan dari perasaanku yang tulus.
+            Cinta, Bahagia, Selamanya, Kamu, Ultah, Setia - semua itu adalah untukmu. 💕
+          </p>
+          <div class="final-msg">Kamu adalah hadiah terbesar. Happy Birthday! 🎂💖</div>
+        `;
+        rewardDiv.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    wordPuzzles.forEach((puzzle, index) => {
+      const card = document.createElement("div");
+      card.className = "game-card";
+      
+      const shuffled = shuffle([...puzzle.scrambled]);
+      
+      card.innerHTML = `
+        <div class="game-header">
+          <div class="game-icon">${puzzle.icon}</div>
+          <div class="game-title">${puzzle.title}</div>
+        </div>
+        <div class="game-question">${puzzle.clue}</div>
+        <div class="game-hint">💡 ${puzzle.word.length} huruf</div>
+        <div class="word-builder">
+          <div class="answer-slots" data-index="${index}">
+            ${Array(puzzle.word.length).fill(0).map((_, i) => 
+              `<input type="text" class="letter-slot" maxlength="1" data-pos="${i}" />`
+            ).join('')}
+          </div>
+          <div class="letter-pool" data-index="${index}">
+            ${shuffled.map(letter => 
+              `<button class="letter-btn">${letter}</button>`
+            ).join('')}
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 12px;">
+          <button class="game-btn check-btn" data-index="${index}">Cek Jawaban</button>
+          <button class="game-btn reset-btn" data-index="${index}" style="background: rgba(255,78,145,.3); color: #4a2d52;">Reset</button>
+        </div>
+        <div class="game-feedback" data-index="${index}"></div>
+      `;
+
+      const slots = card.querySelectorAll(".letter-slot");
+      const letterBtns = card.querySelectorAll(".letter-btn");
+      const checkBtn = card.querySelector(".check-btn");
+      const resetBtn = card.querySelector(".reset-btn");
+      const feedback = card.querySelector(".game-feedback");
+
+      // Click letter button to fill next empty slot
+      letterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          const emptySlot = Array.from(slots).find(slot => !slot.value);
+          if (emptySlot) {
+            emptySlot.value = btn.textContent;
+            btn.disabled = true;
+            btn.style.opacity = "0.3";
+          }
+        });
+      });
+
+      // Allow direct typing in slots
+      slots.forEach((slot, idx) => {
+        slot.addEventListener("input", (e) => {
+          const val = e.target.value.toUpperCase();
+          e.target.value = val;
+          
+          // Find and disable matching letter button
+          const matchingBtn = Array.from(letterBtns).find(
+            btn => !btn.disabled && btn.textContent === val
+          );
+          if (matchingBtn) {
+            matchingBtn.disabled = true;
+            matchingBtn.style.opacity = "0.3";
+          }
+          
+          // Auto-focus next slot
+          if (val && idx < slots.length - 1) {
+            slots[idx + 1].focus();
+          }
+        });
+
+        slot.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !slot.value && idx > 0) {
+            slots[idx - 1].focus();
+          }
+        });
+      });
+
+      // Reset button
+      resetBtn.addEventListener("click", () => {
+        slots.forEach(slot => slot.value = "");
+        letterBtns.forEach(btn => {
+          btn.disabled = false;
+          btn.style.opacity = "1";
+        });
+        feedback.textContent = "";
+        feedback.className = "game-feedback";
+      });
+
+      // Check answer
+      checkBtn.addEventListener("click", () => {
+        const answer = Array.from(slots).map(s => s.value).join("");
+        const isCorrect = normalize(answer) === normalize(puzzle.word);
+
+        if (isCorrect && !checkBtn.dataset.solved) {
+          checkBtn.dataset.solved = "true";
+          solvedCount += 1;
+          feedback.className = "game-feedback success";
+          feedback.textContent = "✅ Benar! " + puzzle.reveal;
+          checkBtn.disabled = true;
+          resetBtn.disabled = true;
+          slots.forEach(slot => slot.disabled = true);
+          letterBtns.forEach(btn => btn.disabled = true);
+          updateProgress();
+        } else if (!isCorrect) {
+          feedback.className = "game-feedback error";
+          feedback.textContent = "❌ Belum tepat. Coba lagi!";
+        }
+      });
+
+      container.appendChild(card);
+    });
+
+    updateProgress();
+  </script>
+<script src="assets/js/music-autoplay.js"></script>
+</body>
+</html>

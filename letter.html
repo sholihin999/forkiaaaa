@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Azkia Amanda 💌</title>
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f8e1f4, #e0c3f7, #c2e6ff);
+            background-size: 400% 400%;
+            animation: gradientBackground 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 3s forwards 0.5s;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #d946ef 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 20px rgba(236, 72, 153, 0.3);
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 5px rgba(236, 72, 153, 0.5));
+            }
+            to {
+                filter: drop-shadow(0 0 20px rgba(236, 72, 153, 0.8));
+            }
+        }
+
+        /* Letter Section */
+        .letter-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(106, 76, 147, 0.3), 0 0 20px rgba(255, 192, 203, 0.5);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 182, 193, 0.5);
+        }
+
+        .letter-container::before {
+            content: '💕';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .letter-container::after {
+            content: '💖';
+            position: absolute;
+            bottom: 20px;
+            left: 30px;
+            font-size: 2.5rem;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            animation: float 5s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        .letter {
+            font-size: 1.3rem;
+            line-height: 1.9;
+            color: #4a4a4a;
+            position: relative;
+            z-index: 2;
+            min-height: 200px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            text-align: justify;
+            white-space: pre-line;
+            padding: 10px;
+        }
+        
+        .letter p {
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            display: none;
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            margin-bottom: 40px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(106, 76, 147, 0.3), 0 0 30px rgba(255, 215, 232, 0.5);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Surprise Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(255, 215, 232, 0.8);
+            text-align: center;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-body {
+            margin-bottom: 30px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: #6a4c93;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Playlist Styling */
+        .playlist {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(240, 240, 255, 0.7);
+            transition: all 0.2s ease;
+        }
+
+        .playlist-item:hover {
+            background: rgba(225, 225, 255, 0.9);
+            transform: translateX(5px);
+        }
+
+        .playlist-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .playlist-item-info {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .playlist-item-title {
+            font-weight: bold;
+            color: #6a4c93;
+        }
+
+        .playlist-item-artist {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .playlist-item-play {
+            background: none;
+            border: none;
+            color: #6a4c93;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid #6a4c93;
+            color: #6a4c93;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #6a4c93;
+            color: white;
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.7;
+            z-index: 1;
+            animation-name: float;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientBackground {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes gradientButton {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        /* Cursor Effect */
+        .cursor-effect {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 182, 193, 0.7);
+            pointer-events: none;
+            z-index: 1000;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.5s ease;
+            opacity: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .letter-container {
+                padding: 25px 20px;
+            }
+
+            .letter {
+                font-size: 1.1rem;
+                line-height: 1.8;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .letter-container {
+                padding: 20px 15px;
+            }
+            
+            .letter {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+            
+            .letter-container::before,
+            .letter-container::after {
+                font-size: 2rem;
+            }
+            
+            .floating-element {
+                max-width: 40px;
+                max-height: 40px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Untuk Azkia Amanda 💌</h1>
+        </header>
+
+        <div class="letter-container">
+            <div class="letter" id="typed-text"></div>
+        </div>
+
+        <div class="video-container" id="video-message">
+            <!-- Replace with your video embed code -->
+            <iframe src="about:blank" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+        <div class="navigation">
+            <a href="memorylane.html" class="back-button">
+                <i class="fas fa-arrow-left"></i> Kembali ke Memory Lane
+            </a>
+            <a href="games1.html" class="back-button" style="margin-left:10px; background: linear-gradient(45deg, #d946ef, #8b5cf6); border-color: #d946ef;">
+                Lanjut ke Game Kado #1 <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Modal for Surprise -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" id="modal-close">×</button>
+            <div class="modal-header">
+                <h2>🎉 Your Special Surprise! 🎉</h2>
+            </div>
+            <div class="modal-body">
+                <div class="playlist">
+                    <h3 style="margin-bottom: 15px;">Songs That Remind Me of Us 💕</h3>
+                    <div class="playlist-item">
+                        <img src="3.jpg" alt="Song cover">
+                        <div class="playlist-item-info">
+                            <div class="playlist-item-title">Our Favorite Memory</div>
+                            <div class="playlist-item-artist">That Artist You Love</div>
+                        </div>
+                        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="playlist-item">
+                        <img src="1.jpg" alt="Song cover">
+                        <div class="playlist-item-info">
+                            <div class="playlist-item-title">That Summer Night</div>
+                            <div class="playlist-item-artist">The Adventure Band</div>
+                        </div>
+                        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="playlist-item">
+                        <img src="6.jpg" alt="Song cover">
+                        <div class="playlist-item-info">
+                            <div class="playlist-item-title">Inside Joke Anthem</div>
+                            <div class="playlist-item-artist">Laugh Out Loud</div>
+                        </div>
+                        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="playlist-item">
+                        <img src="2.jpeg" alt="Song cover">
+                        <div class="playlist-item-info">
+                            <div class="playlist-item-title">Remember When</div>
+                            <div class="playlist-item-artist">The Friendship Vibes</div>
+                        </div>
+                        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+                    </div>
+                    <div class="playlist-item">
+                        <img src="5.jpg" alt="Song cover">
+                        <div class="playlist-item-info">
+                            <div class="playlist-item-title">Birthday Wishes</div>
+                            <div class="playlist-item-artist">Happy Songs</div>
+                        </div>
+                        <button class="playlist-item-play"><i class="fas fa-play"></i></button>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <a href="#" download class="back-button" style="background: #ffb6c1; border-color: #ffb6c1; color: white;">
+                        <i class="fas fa-download"></i> Download Your Digital Gift
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.5.1/confetti.browser.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fade in animation
+            setTimeout(() => {
+                document.querySelector('.container').style.opacity = 1;
+            }, 500);
+
+            // Typewriter effect for letter
+            const letterContent = `Azkia Amanda Tersayang,
+
+Selamat ulang tahun, cintaku, cantikku, lucuku, idamanku, duniaku, semestaku, kesayangku, calon makmumku. Di hari spesial ini, abaaang hanya ingin ayaaang ngerasain satu hal: dicintai dengan tulus dan sepenuh hati.
+
+Terima kasih untuk setiap hal kecil yang udah ayaaang lakuin—cara ayaaang mendengarkan, cara ayaaang peduli, cara ayaaang bikin hari-hari biasa berasa lebih indah dan berarti. Bersama ayaaang, abaaang belajar banyak hal untuk jadi lebih baik lagi setiap harinya.
+
+Abaaang mencintai ayaaang bukan cuma di momen-momen indah aja, tapi juga di saat kita lelah, sibuk, atau ketika hari yang dijalani terasa berisik dan capek. Dan di saat itu... abaaang tetap selalu nemuin jalan pulang. Karena ayaaang adalah rumah bagi abaaang.
+
+Semoga semua doa baik ayaaang dikabulkan. Semoga ayaaang selalu sehat, bahagia, dan dikelilingi hal-hal yang bikin ayaaang tersenyum lebar. Kalau ayaaang butuh sandaran, pelukan hangat, atau tempat untuk pulang, ingatlah—abaaang selalu ada di sini buat ayaaang.
+
+Sekali lagi selamat ulang tahun, Azkia Amanda. Abaaang bangga sama ayaaang atas segala yang udah ayaaang capai. Abaaang bersyukur punya ayaaang dalam hidup abaaang. Dan yang terpenting—abaaang mencintai ayaaang dengan sepenuh hati, sekarang dan selamanya. 💕
+
+Dengan cinta yang tulus,
+— Muhamad Solihin
+
+Ayaaang adalah hadiah terbaik dalam hidup abaaang. Happy birthday, ayaaaangkuuuu! 💖✨`;
+            
+            new Typed('#typed-text', {
+                strings: [letterContent],
+                typeSpeed: 70,
+                showCursor: true,
+                cursorChar: '|',
+                onComplete: function() {
+                    // Typing complete
+                }
+            });
+
+            // Create floating elements
+            const floatingElements = [
+                { type: 'heart', color: '#ff6b8a', size: '20px' },
+                { type: 'heart', color: '#f48fb1', size: '30px' },
+                { type: 'star', color: '#ffd54f', size: '25px' },
+                { type: 'star', color: '#ffecb3', size: '15px' },
+                { type: 'teddy', emoji: '🧸', size: '30px' },
+                { type: 'sparkle', emoji: '✨', size: '25px' },
+                { type: 'sparkle', emoji: '✨', size: '20px' },
+                { type: 'heart', color: '#ff6b8a', size: '25px' },
+                { type: 'star', color: '#ffd54f', size: '20px' },
+                { type: 'teddy', emoji: '🧸', size: '25px' }
+            ];
+
+            floatingElements.forEach((element, index) => {
+                createFloatingElement(element, index);
+            });
+
+            // Cursor effect
+            document.addEventListener('mousemove', createCursorEffect);
+
+            // Helper Functions
+            function createFloatingElement(element, index) {
+                const floatingElement = document.createElement('div');
+                floatingElement.classList.add('floating-element');
+                
+                if (element.emoji) {
+                    floatingElement.textContent = element.emoji;
+                    floatingElement.style.fontSize = element.size;
+                } else if (element.type === 'heart') {
+                    floatingElement.innerHTML = '<i class="fas fa-heart"></i>';
+                    floatingElement.style.color = element.color;
+                    floatingElement.style.fontSize = element.size;
+                } else if (element.type === 'star') {
+                    floatingElement.innerHTML = '<i class="fas fa-star"></i>';
+                    floatingElement.style.color = element.color;
+                    floatingElement.style.fontSize = element.size;
+                }
+                
+                // Random positioning
+                const randomX = Math.random() * window.innerWidth;
+                const randomY = Math.random() * window.innerHeight;
+                floatingElement.style.left = `${randomX}px`;
+                floatingElement.style.top = `${randomY}px`;
+                
+                // Animation duration and delay
+                const duration = 5 + Math.random() * 10;
+                const delay = Math.random() * 5;
+                floatingElement.style.animationDuration = `${duration}s`;
+                floatingElement.style.animationDelay = `${delay}s`;
+                
+                document.body.appendChild(floatingElement);
+            }
+
+            function createCursorEffect(e) {
+                const cursorEffect = document.createElement('div');
+                cursorEffect.classList.add('cursor-effect');
+                cursorEffect.style.left = `${e.pageX}px`;
+                cursorEffect.style.top = `${e.pageY}px`;
+                document.body.appendChild(cursorEffect);
+                
+                setTimeout(() => {
+                    cursorEffect.style.opacity = 1;
+                    cursorEffect.style.transform = `translate(-50%, -50%) scale(${Math.random() * 0.5 + 0.5})`;
+                    
+                    setTimeout(() => {
+                        cursorEffect.style.opacity = 0;
+                        setTimeout(() => {
+                            cursorEffect.remove();
+                        }, 500);
+                    }, 300);
+                }, 10);
+            }
+        });
+    </script>
+<script src="shared.js"></script>
+<script src="assets/js/music-autoplay.js"></script>
+</body></html>

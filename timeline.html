@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>Game Kado 2 - Azkia Amanda 🎁</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body{
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at 20% 10%, rgba(255, 78, 145, .25), transparent 40%),
+                  radial-gradient(circle at 80% 30%, rgba(123, 97, 255, .20), transparent 45%),
+                  linear-gradient(135deg, #ffcee6 0%, #ffd6f1 50%, #e4f9ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .wrap{max-width: 900px; margin: 0 auto; padding: 28px 18px 42px;}
+    .hero{
+      text-align:center;
+      background: rgba(255,255,255,.65);
+      border:1px solid rgba(255,255,255,.45);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 18px 35px rgba(0,0,0,.12);
+      margin-top: 12px;
+    }
+    .hero h1{
+      font-family: "Pacifico", cursive;
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      color: var(--pink);
+      margin: 0 0 8px;
+      text-shadow: 2px 2px 0 rgba(255, 165, 213, .45);
+    }
+    .hero p{margin:0; color:#6b3f74; line-height:1.7; font-size: clamp(0.95rem, 3vw, 1.05rem);}
+    .hint{
+      margin-top: 12px;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.7);
+      border:1px solid rgba(255,255,255,.45);
+      color:#6b3f74;
+      font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .puzzle-list{
+      display: grid;
+      gap: 16px;
+      margin: 24px auto;
+      max-width: 700px;
+    }
+    .love-step{
+      background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(255,240,250,.9));
+      border:2px solid rgba(255,255,255,.6);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.1);
+      position: relative;
+      overflow: hidden;
+      opacity: 0.5;
+      pointer-events: none;
+      transition: all 0.4s ease;
+    }
+    .love-step.active{
+      opacity: 1;
+      pointer-events: auto;
+      border-color: rgba(255,78,145,.5);
+      box-shadow: 0 16px 32px rgba(255,78,145,.2);
+    }
+    .love-step.completed{
+      background: linear-gradient(135deg, rgba(27,127,90,.15), rgba(39,174,96,.15));
+      border-color: rgba(27,127,90,.4);
+    }
+    .step-header{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .step-icon{
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff4e91, #7b61ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 8px 20px rgba(255,78,145,.3);
+      flex-shrink: 0;
+    }
+    .step-icon.completed{
+      background: linear-gradient(135deg, #1b7f5a, #27ae60);
+    }
+    .step-title{
+      font-family: "Pacifico", cursive;
+      font-size: clamp(1.3rem, 4vw, 1.6rem);
+      color: #ff4e91;
+      margin: 0;
+    }
+    .step-question{
+      font-size: clamp(1rem, 2.8vw, 1.1rem);
+      color: #4a2d52;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    .choices{
+      display: grid;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .choice-btn{
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid rgba(255,78,145,.3);
+      background: rgba(255,255,255,.9);
+      color: #4a2d52;
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
+    .choice-btn:hover{
+      background: rgba(255,78,145,.1);
+      border-color: rgba(255,78,145,.6);
+      transform: translateX(4px);
+    }
+    .choice-btn.correct{
+      background: linear-gradient(135deg, #1b7f5a, #27ae60);
+      color: white;
+      border-color: transparent;
+      animation: successPulse 0.6s ease;
+    }
+    .choice-btn.wrong{
+      background: rgba(196,69,105,.2);
+      border-color: rgba(196,69,105,.6);
+      animation: wrongShake 0.4s ease;
+    }
+    @keyframes successPulse{
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    @keyframes wrongShake{
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .step-feedback{
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      text-align: center;
+    }
+    .step-feedback.success{
+      background: rgba(27,127,90,.15);
+      color: #1b7f5a;
+      border: 1px solid rgba(27,127,90,.3);
+    }
+    .step-feedback.error{
+      background: rgba(196,69,105,.15);
+      color: #c44569;
+      border: 1px solid rgba(196,69,105,.3);
+    }
+    .game-stats{
+      display: flex;
+      justify-content: space-around;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .stat-box{
+      background: rgba(255,255,255,.7);
+      border:1px solid rgba(255,255,255,.5);
+      padding: 10px 16px;
+      border-radius: 14px;
+      color:#6b3f74;
+      font-weight: 600;
+      box-shadow: 0 8px 16px rgba(0,0,0,.08);
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+    }
+    .reward{
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,.8), rgba(255,240,250,.9));
+      border:1px solid rgba(255,255,255,.6);
+      color:#4a2d52;
+      box-shadow: 0 16px 30px rgba(0,0,0,.12);
+      display:none;
+    }
+    .nav{
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+    .nav a{
+      text-decoration:none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.70);
+      border:1px solid rgba(255,255,255,.45);
+      color:#4a2d52;
+      font-weight:600;
+      box-shadow: 0 14px 28px rgba(0,0,0,.10);
+      transition: .25s ease;
+    }
+    .nav a.primary{
+      background: linear-gradient(45deg, #ff4e91, #7b61ff);
+      color:white;
+      border:none;
+    }
+    .nav a:hover{transform: translateY(-2px); box-shadow: 0 18px 34px rgba(0,0,0,.14);}
+    @media (max-width: 820px){
+      .hero h1{font-size: 2.2rem;}
+    }
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .hero p {
+        font-size: 0.95rem;
+      }
+      .love-step {
+        padding: 18px;
+      }
+      .step-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+      }
+      .choice-btn {
+        padding: 12px 14px;
+      }
+      .nav {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body class="page-fade">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Game Kado #2 💖</h1>
+      <p>
+        Hai Ayangkuuuuu, ikuti perjalanan cinta kita dengan menjawab pertanyaan di setiap langkah.
+        Setiap jawaban yang benar akan membuka langkah selanjutnya! ✨
+      </p>
+      <div class="hint">💕 Jawab dengan hati untuk melanjutkan journey! 🌟</div>
+      <div class="game-stats">
+        <div class="stat-box">📍 Progress: <span id="progress">0</span>/5</div>
+        <div class="stat-box">💝 Score: <span id="score">0</span></div>
+      </div>
+    </div>
+
+    <div class="puzzle-list" id="journeyList"></div>
+
+    <div class="reward" id="reward"></div>
+
+    <div class="nav">
+      <a href="games1.html">← Kembali ke Kado 1</a>
+      <a class="primary" href="games2.html">Lanjut ke Kado #3 🎀 →</a>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    // ✨ LOVE JOURNEY GAME - Perjalanan Cinta
+    const journey = [
+      {
+        icon: "💌",
+        title: "Awal Pertemuan",
+        question: "Apa yang pertama kali menarik perhatianmu tentang Solihin?",
+        choices: [
+          "Senyumannya yang hangat",
+          "Cara dia berbicara",
+          "Kebaikannya",
+          "Semuanya tentangnya"
+        ],
+        correct: 3,
+        response: "Benar! Setiap hal tentangku membuatmu jatuh cinta, dan aku merasa sama tentangmu. 💕"
+      },
+      {
+        icon: "💖",
+        title: "Perasaan Terdalam",
+        question: "Apa yang paling kamu rasakan ketika bersamaku?",
+        choices: [
+          "Nyaman dan aman",
+          "Bahagia dan tenang",
+          "Dicintai sepenuh hati",
+          "Semua perasaan indah di atas"
+        ],
+        correct: 3,
+        response: "Benar sayang! Aku ingin kamu selalu merasa dicintai dan bahagia bersamaku. 💖"
+      },
+      {
+        icon: "🌹",
+        title: "Harapan Bersama",
+        question: "Apa yang paling kamu harapkan dari hubungan kita?",
+        choices: [
+          "Kebersamaan yang singkat",
+          "Saling tumbuh dan berkembang bersama",
+          "Hanya kesenangan sesaat",
+          "Tidak ada harapan khusus"
+        ],
+        correct: 1,
+        response: "Sempurna! Kita akan tumbuh bersama dan menjadi lebih baik setiap hari. 🌹"
+      },
+      {
+        icon: "💝",
+        title: "Hari Istimewa",
+        question: "Kenapa hari ini sangat spesial?",
+        choices: [
+          "Hari biasa saja",
+          "Ulang tahunmu yang berharga",
+          "Hari kerja",
+          "Tidak ada yang spesial"
+        ],
+        correct: 1,
+        response: "Tentu! Hari ulang tahunmu adalah hari yang paling berharga untukku! 💝"
+      },
+      {
+        icon: "💞",
+        title: "Masa Depan Kita",
+        question: "Apa yang kamu inginkan untuk masa depan kita?",
+        choices: [
+          "Berpisah suatu hari",
+          "Tetap bersama selamanya",
+          "Tidak yakin",
+          "Lihat nanti saja"
+        ],
+        correct: 1,
+        response: "Perfect! Kita akan bersama selamanya, menghadapi segalanya bersama. 💞"
+      }
+    ];
+
+    const list = document.getElementById("journeyList");
+    const reward = document.getElementById("reward");
+    const progressEl = document.getElementById("progress");
+    const scoreEl = document.getElementById("score");
+    
+    let currentStep = 0;
+    let totalScore = 0;
+
+    function updateStats() {
+      progressEl.textContent = currentStep;
+      scoreEl.textContent = totalScore;
+    }
+
+    function createStep(step, index) {
+      const stepDiv = document.createElement("div");
+      stepDiv.className = `love-step ${index === 0 ? 'active' : ''}`;
+      stepDiv.id = `step-${index}`;
+      
+      stepDiv.innerHTML = `
+        <div class="step-header">
+          <div class="step-icon">${step.icon}</div>
+          <h3 class="step-title">${step.title}</h3>
+        </div>
+        <div class="step-question">${step.question}</div>
+        <div class="choices"></div>
+        <div class="step-feedback" style="display:none;"></div>
+      `;
+
+      const choicesDiv = stepDiv.querySelector(".choices");
+      const feedbackDiv = stepDiv.querySelector(".step-feedback");
+
+      step.choices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = choice;
+        
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("correct") || btn.classList.contains("wrong")) return;
+          
+          const allBtns = choicesDiv.querySelectorAll(".choice-btn");
+          allBtns.forEach(b => b.style.pointerEvents = "none");
+          
+          if (idx === step.correct) {
+            btn.classList.add("correct");
+            feedbackDiv.className = "step-feedback success";
+            feedbackDiv.textContent = "✅ " + step.response;
+            feedbackDiv.style.display = "block";
+            totalScore += 20;
+            
+            setTimeout(() => {
+              stepDiv.classList.remove("active");
+              stepDiv.classList.add("completed");
+              stepDiv.querySelector(".step-icon").classList.add("completed");
+              currentStep++;
+              updateStats();
+              
+              if (currentStep < journey.length) {
+                document.getElementById(`step-${currentStep}`).classList.add("active");
+                document.getElementById(`step-${currentStep}`).scrollIntoView({ 
+                  behavior: "smooth", 
+                  block: "center" 
+                });
+              } else {
+                showReward();
+              }
+            }, 2000);
+          } else {
+            btn.classList.add("wrong");
+            feedbackDiv.className = "step-feedback error";
+            feedbackDiv.textContent = "❌ Coba lagi, sayang! Pilih dengan hatimu.";
+            feedbackDiv.style.display = "block";
+            
+            setTimeout(() => {
+              btn.classList.remove("wrong");
+              feedbackDiv.style.display = "none";
+              allBtns.forEach(b => b.style.pointerEvents = "auto");
+            }, 1500);
+          }
+        });
+        
+        choicesDiv.appendChild(btn);
+      });
+
+      return stepDiv;
+    }
+
+    function showReward() {
+      reward.style.display = "block";
+      reward.innerHTML = `
+        <h2 style="margin:0 0 8px; font-family: 'Pacifico', cursive; color:#ff4e91; font-size: clamp(1.4rem, 5vw, 1.8rem);">Kado 2 Terbuka! 🎉</h2>
+        <p style="margin:0 0 8px; line-height:1.7; font-size: clamp(0.95rem, 2.5vw, 1.05rem);">
+          Ayangkuuuuu, kamu berhasil menyelesaikan perjalanan cinta kita dengan score ${totalScore}/100! 💖
+        </p>
+        <p style="margin:0 0 8px; line-height:1.7; font-size: clamp(0.95rem, 2.5vw, 1.05rem);">
+          Setiap langkah dalam journey ini adalah bukti cinta kita yang kuat. 
+          Kamu memilih dengan hati, dan hatimu selalu menuntun ke arah yang benar... ke arahku. 💕
+        </p>
+        <div style="font-weight:600; color:#6b3f74; margin-top:8px; font-size: clamp(0.95rem, 2.5vw, 1rem);">✨ Kado #2 sudah terbuka! Lanjut ke kado berikutnya! ✨</div>
+      `;
+      reward.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function init() {
+      list.innerHTML = "";
+      journey.forEach((step, index) => {
+        list.appendChild(createStep(step, index));
+      });
+      updateStats();
+    }
+
+    init();
+  </script>
+<script src="assets/js/music-autoplay.js"></script>
+</body>
+</html>

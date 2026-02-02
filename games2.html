@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>Game Kado 3 - Azkia Amanda 🎀</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at 20% 10%, rgba(255, 78, 145, .25), transparent 40%),
+                  radial-gradient(circle at 80% 30%, rgba(123, 97, 255, .20), transparent 45%),
+                  linear-gradient(135deg, #ffe0f0 0%, #ffd6f1 50%, #e4f9ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .hero {
+      text-align: center;
+      background: rgba(255, 255, 255, .65);
+      border: 1px solid rgba(255, 255, 255, .45);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 20px 16px;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, .12);
+      margin-top: 10px;
+    }
+
+    .hero h1 {
+      font-family: "Pacifico", cursive;
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      color: var(--pink);
+      margin: 0 0 8px;
+      text-shadow: 2px 2px 0 rgba(255, 165, 213, .45);
+    }
+
+    .hero p {
+      margin: 0;
+      color: #6b3f74;
+      line-height: 1.6;
+      font-size: clamp(0.95rem, 3vw, 1.05rem);
+    }
+
+    .hint {
+      margin-top: 12px;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .7);
+      border: 1px solid rgba(255, 255, 255, .45);
+      color: #6b3f74;
+      font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .memory-game {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, .75);
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .1);
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .memory-card {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #ff4e91, #7b61ff);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, .15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .2);
+    }
+
+    .memory-card.flipped {
+      background: rgba(255, 255, 255, .9);
+    }
+
+    .memory-card.matched {
+      background: rgba(27, 127, 90, .7);
+      cursor: default;
+    }
+
+    .score-board {
+      text-align: center;
+      font-weight: 600;
+      color: #6b3f74;
+      margin: 16px 0;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff4e91, #7b61ff);
+      color: white;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .12);
+      transition: .2s ease;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .reward {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 240, 250, .95));
+      border: 2px dashed rgba(255, 78, 145, .4);
+      color: #4a2d52;
+      display: none;
+      text-align: center;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, .1);
+    }
+
+    .reward h2 {
+      font-family: "Pacifico", cursive;
+      color: #ff4e91;
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 5vw, 1.8rem);
+    }
+
+    .reward p {
+      margin: 0 0 8px;
+      line-height: 1.6;
+      font-size: clamp(0.95rem, 2.5vw, 1rem);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .70);
+      border: 1px solid rgba(255, 255, 255, .45);
+      color: #4a2d52;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .1);
+      transition: .25s ease;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      text-align: center;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .nav a.primary {
+      background: linear-gradient(45deg, #ff4e91, #7b61ff);
+      color: white;
+      border: none;
+    }
+
+    .nav a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, .14);
+    }
+
+    @media (max-width: 768px) {
+      .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .nav {
+        flex-direction: column;
+      }
+
+      .nav a {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      .memory-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .memory-card {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+      }
+
+      .game-stats {
+        font-size: 0.95rem;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body class="page-fade">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Game Kado #3 🎀</h1>
+      <p>
+        Hai Ayangkuuuuu, saatnya bermain memory game dengan hadiah ketigaku.
+        Cocokkan semua pasang kartu untuk membuka kado nomor 3!
+      </p>
+      <div class="hint">🎮 Ingat posisi setiap kartu dan cocokkan pasangannya. 💖</div>
+    </div>
+
+    <div class="memory-game">
+      <div class="score-board">
+        Pasangan: <span id="matched">0</span>/6 | Percobaan: <span id="attempts">0</span>
+      </div>
+      <div class="memory-grid" id="memoryGrid"></div>
+      <button class="btn" style="width: 100%; margin-top: 10px;" id="resetBtn">Reset Game</button>
+      <div class="reward" id="reward"></div>
+    </div>
+
+    <div class="nav">
+      <a href="timeline.html">← Kembali ke Kado 2</a>
+      <a class="primary" href="games3.html">Lanjut ke Kado #4 ✨ →</a>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    // ✨ KADO 3 - MEMORY GAME UNTUK AZKIA AMANDA
+    const memoryCards = [
+      { emoji: "💕", pair: "💕" },
+      { emoji: "🌹", pair: "🌹" },
+      { emoji: "💘", pair: "💘" },
+      { emoji: "⭐", pair: "⭐" },
+      { emoji: "🎂", pair: "🎂" },
+      { emoji: "👑", pair: "👑" }
+    ];
+
+    let cards = [];
+    let flipped = [];
+    let matched = 0;
+    let attempts = 0;
+
+    const gridEl = document.getElementById("memoryGrid");
+    const matchedEl = document.getElementById("matched");
+    const attemptsEl = document.getElementById("attempts");
+    const resetBtn = document.getElementById("resetBtn");
+    const rewardDiv = document.getElementById("reward");
+
+    function initGame() {
+      cards = [...memoryCards, ...memoryCards].sort(() => Math.random() - 0.5);
+      gridEl.innerHTML = "";
+      flipped = [];
+      matched = 0;
+      attempts = 0;
+      matchedEl.textContent = 0;
+      attemptsEl.textContent = 0;
+      rewardDiv.style.display = "none";
+
+      cards.forEach((card, idx) => {
+        const cardEl = document.createElement("button");
+        cardEl.className = "memory-card";
+        cardEl.dataset.index = idx;
+        cardEl.dataset.emoji = card.emoji;
+        cardEl.textContent = "?";
+
+        cardEl.addEventListener("click", () => flipCard(cardEl, idx));
+        gridEl.appendChild(cardEl);
+      });
+    }
+
+    function flipCard(el, idx) {
+      if (el.classList.contains("flipped") || el.classList.contains("matched")) return;
+      if (flipped.length === 2) return;
+
+      el.classList.add("flipped");
+      el.textContent = el.dataset.emoji;
+      flipped.push({ el, idx });
+
+      if (flipped.length === 2) {
+        attempts += 1;
+        attemptsEl.textContent = attempts;
+        checkMatch();
+      }
+    }
+
+    function checkMatch() {
+      const [first, second] = flipped;
+      const isMatch = first.el.dataset.emoji === second.el.dataset.emoji;
+
+      if (isMatch) {
+        first.el.classList.add("matched");
+        second.el.classList.add("matched");
+        first.el.disabled = true;
+        second.el.disabled = true;
+        matched += 1;
+        matchedEl.textContent = matched;
+        flipped = [];
+
+        if (matched === memoryCards.length) {
+          showReward();
+        }
+      } else {
+        setTimeout(() => {
+          first.el.classList.remove("flipped");
+          second.el.classList.remove("flipped");
+          first.el.textContent = "?";
+          second.el.textContent = "?";
+          flipped = [];
+        }, 800);
+      }
+    }
+
+    function showReward() {
+      rewardDiv.style.display = "block";
+      rewardDiv.innerHTML = `
+        <h2>Kado 3 Terbuka! 🎉</h2>
+        <p>Ayangkuuuuu, berhasil dalam game memory ini!</p>
+        <p style="font-size: clamp(0.95rem, 2.5vw, 1.1rem); line-height: 1.8;">
+          Seperti memory game ini, setiap kenangan denganmu akan aku simpan selamanya. 
+          Kamu adalah permata dalam hidupku. 💎
+        </p>
+        <p style="font-weight: 600; margin-top: 8px;">3 dari 4 kado sudah terbuka! 🎁</p>
+      `;
+      rewardDiv.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    resetBtn.addEventListener("click", initGame);
+
+    initGame();
+  </script>
+<script src="assets/js/music-autoplay.js"></script>
+</body>
+</html>

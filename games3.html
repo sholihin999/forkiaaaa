@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>Game Kado 4 - Azkia Amanda ✨</title>
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at 15% 20%, rgba(255, 78, 145, .25), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(123, 97, 255, .20), transparent 45%),
+                  linear-gradient(135deg, #ffe0f0 0%, #ffd6f1 45%, #e6f6ff 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .hero {
+      text-align: center;
+      background: rgba(255, 255, 255, .65);
+      border: 1px solid rgba(255, 255, 255, .45);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 20px 16px;
+      box-shadow: 0 18px 35px rgba(0, 0, 0, .12);
+      margin-top: 10px;
+    }
+
+    .hero h1 {
+      font-family: "Pacifico", cursive;
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      color: var(--pink);
+      margin: 0 0 8px;
+      text-shadow: 2px 2px 0 rgba(255, 165, 213, .45);
+    }
+
+    .hero p {
+      margin: 0;
+      color: #6b3f74;
+      line-height: 1.6;
+      font-size: clamp(0.95rem, 3vw, 1.05rem);
+    }
+
+    .hint {
+      margin-top: 12px;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .7);
+      border: 1px solid rgba(255, 255, 255, .45);
+      color: #6b3f74;
+      font-size: clamp(0.85rem, 2.5vw, 0.95rem);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quiz-game {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, .75);
+      border: 1px solid rgba(255, 255, 255, .55);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .1);
+    }
+
+    .question-box {
+      background: rgba(255, 255, 255, .8);
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .question-text {
+      font-weight: 600;
+      color: #4a2d52;
+      font-size: clamp(1rem, 3vw, 1.1rem);
+      margin-bottom: 14px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .option-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 78, 145, .3);
+      background: rgba(255, 255, 255, .9);
+      color: #4a2d52;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .option-btn:hover {
+      background: rgba(255, 78, 145, .1);
+      border-color: rgba(255, 78, 145, .6);
+    }
+
+    .option-btn.selected {
+      background: linear-gradient(45deg, #ff4e91, #7b61ff);
+      color: white;
+      border-color: transparent;
+    }
+
+    .feedback-text {
+      margin-top: 12px;
+      font-weight: 600;
+      color: #6b3f74;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      min-height: 24px;
+    }
+
+    .feedback-text.success {
+      color: #1b7f5a;
+    }
+
+    .feedback-text.error {
+      color: #c44569;
+    }
+
+    .progress-text {
+      text-align: center;
+      color: #6b3f74;
+      font-weight: 600;
+      margin: 12px 0;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff4e91, #7b61ff);
+      color: white;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, .12);
+      transition: .2s ease;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .reward {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 240, 250, .95));
+      border: 2px dashed rgba(255, 78, 145, .4);
+      color: #4a2d52;
+      display: none;
+      text-align: center;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, .1);
+    }
+
+    .reward h2 {
+      font-family: "Pacifico", cursive;
+      color: #ff4e91;
+      margin: 0 0 8px;
+      font-size: clamp(1.4rem, 5vw, 1.8rem);
+    }
+
+    .reward p {
+      margin: 0 0 8px;
+      line-height: 1.6;
+      font-size: clamp(0.95rem, 2.5vw, 1rem);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .70);
+      border: 1px solid rgba(255, 255, 255, .45);
+      color: #4a2d52;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, .1);
+      transition: .25s ease;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      text-align: center;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .nav a.primary {
+      background: linear-gradient(45deg, #ff4e91, #7b61ff);
+      color: white;
+      border: none;
+    }
+
+    .nav a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, .14);
+    }
+
+    @media (max-width: 768px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+      }
+
+      .nav a {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      .quiz-question h3 {
+        font-size: 1.1rem;
+      }
+
+      .option-btn {
+        font-size: 0.9rem;
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body class="page-fade">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Game Kado #4 ✨</h1>
+      <p>
+        Hai Ayangkuuuuu, ini adalah tantangan terakhir sebelum hadiah utama!
+        Seberapa kenal kamu dengan Muhamad Solihin? Jawab dengan benar untuk membuka kado nomor 4!
+      </p>
+      <div class="hint">❓ Buktikan kamu mengenal pacarmu dengan baik! 💕</div>
+    </div>
+
+    <div class="quiz-game">
+      <div class="progress-text">Soal: <span id="currentQuestion">1</span>/5</div>
+      <div id="quizContainer"></div>
+      <div class="reward" id="reward"></div>
+    </div>
+
+    <div class="nav">
+      <a href="games2.html">← Kembali ke Kado 3</a>
+      <a class="primary" href="grandprize.html">Lanjut ke Hadiah Utama 👑 →</a>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    // ✨ KADO 4 - KUIS TENTANG MUHAMAD SOLIHIN (Seberapa Kenal Kamu Dengan Pacarmu?)
+    const quiz = [
+      {
+        question: "Apa makanan favorit Solihin?",
+        options: ["Nasi Goreng", "Bakmie", "Sayur", "Bakso"],
+        correct: 3,
+        hint: "Yang sering dia pesan kalau lagi lapar"
+      },
+      {
+        question: "Apa hobi utama Solihin di waktu luang?",
+        options: ["Main Game", "Ngoding", "Nonton Film", "Olahraga"],
+        correct: 0,
+        hint: "Pekerjaan yang jadi passion"
+      },
+      {
+        question: "Apa kebiasaan Solihin sebelum tidur?",
+        options: ["Main HP", "VC sama Ayangkuuuuu", "Baca buku", "Dengerin musik"],
+        correct: 1,
+        hint: "Yang paling dia tunggu setiap malam"
+      },
+      {
+        question: "Apa yang paling Solihin takuti?",
+        options: ["Kehilangan Azkia", "Gagal dalam karir", "Hantu", "Ketinggian"],
+        correct: 0,
+        hint: "Hal yang paling berharga dalam hidupnya"
+      },
+      {
+        question: "Apa cita-cita Solihin untuk masa depan?",
+        options: ["Jadi CEO", "Sukses bareng Azkia", "Punya rumah mewah", "Keliling dunia"],
+        correct: 1,
+        hint: "Yang melibatkan kamu di dalamnya"
+      }
+    ];
+
+    const container = document.getElementById("quizContainer");
+    const rewardDiv = document.getElementById("reward");
+    const currentQ = document.getElementById("currentQuestion");
+    let questionIndex = 0;
+    let score = 0;
+
+    function showQuestion() {
+      if (questionIndex >= quiz.length) {
+        showReward();
+        return;
+      }
+
+      const q = quiz[questionIndex];
+      currentQ.textContent = questionIndex + 1;
+
+      const qBox = document.createElement("div");
+      qBox.className = "question-box";
+
+      let html = `<div class="question-text">${q.question}</div><div class="options-grid">`;
+
+      q.options.forEach((opt, idx) => {
+        html += `<button class="option-btn" data-index="${idx}">${opt}</button>`;
+      });
+
+      html += `</div><div class="feedback-text" id="feedback"></div><div style="margin-top: 12px;"><button class="btn" id="nextBtn" style="width: 100%;" disabled>Lanjut ke Soal Berikutnya</button></div>`;
+
+      qBox.innerHTML = html;
+      container.innerHTML = "";
+      container.appendChild(qBox);
+
+      const optBtns = qBox.querySelectorAll(".option-btn");
+      const nextBtn = qBox.querySelector("#nextBtn");
+      const feedback = qBox.querySelector("#feedback");
+
+      optBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.index);
+
+          optBtns.forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+
+          feedback.className = "feedback-text";
+          nextBtn.disabled = false;
+
+          if (idx === q.correct) {
+            feedback.className = "feedback-text success";
+            feedback.textContent = "✅ Benar!";
+            score += 1;
+          } else {
+            feedback.className = "feedback-text error";
+            feedback.textContent = `❌ Salah. Jawaban benar: ${q.options[q.correct]}`;
+          }
+        });
+      });
+
+      nextBtn.addEventListener("click", () => {
+        questionIndex += 1;
+        showQuestion();
+      });
+    }
+
+    function showReward() {
+      rewardDiv.style.display = "block";
+      rewardDiv.innerHTML = `
+        <h2>Kado 4 Terbuka! 🎉</h2>
+        <p>Skor kamu: ${score}/5 soal benar!</p>
+        <p style="font-size: clamp(0.95rem, 2.5vw, 1.1rem); line-height: 1.8;">
+          ${score >= 4 
+            ? "Wow! Ayaaaang benar-benar kenal abaaaang berarti. Ini membuktikan betapa dekat dan perhatiannya ayaaang ke abaaang. Abaaang sangat beruntung punya ayaaaang! 💖" 
+            : "Terima kasih sudah mencoba, sayang. Yang penting adalah kita terus belajar mengenal satu sama lain lebih dalam setiap hari. Aku mencintaimu! 💕"}
+        </p>
+        <p style="font-weight: 600; margin-top: 8px;">✨ Semua 4 kado sudah terbuka! Saatnya membuka hadiah utama. ✨</p>
+      `;
+      rewardDiv.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    showQuestion();
+  </script>
+<script src="assets/js/music-autoplay.js"></script>
+</body>
+</html>
